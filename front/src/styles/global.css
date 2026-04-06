@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@plugin "daisyui" {
+  themes: dark --prefersdark --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "dark";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-primary: #E9F7A7;
+  --color-primary-content: #11111b;
+
+  --color-secondary: #f5c2e7;
+  --color-secondary-content: #11111b;
+
+  --color-accent: #94e2d5;
+  --color-accent-content: #11111b;
+
+  --color-neutral: #313244;
+  --color-neutral-content: #cdd6f4;
+
+  --color-base-300: #1a1a2a;
+  --color-base-200: #12121F;
+  --color-base-100: #0C0C16;
+  --color-base-content: #cdd6f4;
+
+  --color-info: #89b4fa;
+  --color-info-content: #11111b;
+
+  --color-success: #a6e3a1;
+  --color-success-content: #11111b;
+
+  --color-warning: #f9e2af;
+  --color-warning-content: #11111b;
+
+  --color-error: #f38ba8;
+  --color-error-content: #11111b;
+
+  --radius-selector: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-unbounded: "Unbounded", sans-serif;
+}
+
+@utility logo-gradient {
+  @apply bg-gradient-to-b from-[#E9F7A7] via-[#E9BED9] to-[#BBA6EB] bg-clip-text text-transparent;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@font-face {
+  font-family: 'Unbounded';
+  src: url('/fonts/unbounded-black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+

@@ -1,0 +1,144 @@
+/* ANSI Terminal Output */
+
+.ansi-output {
+  font-family: monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background-color: var(--color-base-100);
+  border: 1px solid color-mix(in srgb, var(--color-base-content) 10%, transparent);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+/* GitHub Flavored Markdown - Code Blocks */
+
+.code-block {
+  border: 1px solid color-mix(in srgb, var(--color-base-content) 12%, transparent);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.75rem;
+  background-color: color-mix(in srgb, var(--color-base-content) 6%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-base-content) 10%, transparent);
+}
+
+.code-lang {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--color-base-content);
+  opacity: 0.5;
+  text-transform: lowercase;
+}
+
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--color-base-content) 15%, transparent);
+  background: transparent;
+  color: var(--color-base-content);
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.copy-btn:hover { opacity: 1; }
+.copy-btn.copied { color: var(--color-success); opacity: 1; }
+
+.code-block pre {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+  padding: 1rem 0 !important;
+}
+
+.code-block pre code {
+  counter-reset: line;
+}
+.code-block pre code .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2rem;
+  text-align: right;
+  margin-right: 1.25rem;
+  color: var(--color-base-content);
+  opacity: 0.25;
+  user-select: none;
+}
+
+/* GitHub Flavored Markdown - Alerts */
+
+.markdown-alert {
+  border-left: 4px solid;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  margin: 1.25rem 0;
+}
+
+.markdown-alert p {
+  margin: 0;
+}
+
+.markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.4rem;
+}
+
+.markdown-alert-note {
+  border-color: var(--color-info);
+  background-color: color-mix(in srgb, var(--color-info) 10%, transparent);
+}
+.markdown-alert-note .markdown-alert-title {
+  color: var(--color-info);
+}
+
+.markdown-alert-tip {
+  border-color: var(--color-success);
+  background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
+}
+.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-success);
+}
+
+.markdown-alert-important {
+  border-color: var(--color-secondary);
+  background-color: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+}
+.markdown-alert-important .markdown-alert-title {
+  color: var(--color-secondary);
+}
+
+.markdown-alert-warning {
+  border-color: var(--color-warning);
+  background-color: color-mix(in srgb, var(--color-warning) 10%, transparent);
+}
+.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert-caution {
+  border-color: var(--color-error);
+  background-color: color-mix(in srgb, var(--color-error) 10%, transparent);
+}
+.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-error);
+}

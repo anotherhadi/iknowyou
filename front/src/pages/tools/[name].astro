@@ -1,0 +1,22 @@
+---
+import Layout from "@src/layouts/Layout.astro";
+import ToolDetail from "@src/components/ToolDetail.svelte";
+
+export async function getStaticPaths() {
+  return [{ params: { name: "_" } }];
+}
+
+// Shell page — ToolDetail reads the real name from window.location.
+const name = null;
+---
+<Layout title="Tool">
+  <div class="max-w-3xl mx-auto px-4 pb-4">
+
+    <div class="mb-6">
+      <a href="/tools" class="btn btn-ghost btn-sm gap-1">← Tools</a>
+    </div>
+
+    <ToolDetail {name} client:only="svelte" />
+
+  </div>
+</Layout>

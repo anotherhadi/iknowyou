@@ -1,0 +1,20 @@
+@reference "./global.css";
+
+.link-card {
+  @apply flex items-center justify-between p-4 bg-base-200 rounded-xl border border-base-300 no-underline hover:border-primary transition-all mb-4;
+}
+
+.link-card h4 {
+  @apply font-bold m-0 text-base;
+}
+
+.link-card p {
+  @apply text-sm opacity-70 m-0;
+}
+
+.link-card::after {
+  content: "";
+  @apply w-5 h-5 bg-current shrink-0 ml-4;
+  mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>') no-repeat center;
+  mask-size: contain;
+}

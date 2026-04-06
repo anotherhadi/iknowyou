@@ -1,0 +1,21 @@
+---
+import Layout from "@src/layouts/Layout.astro";
+import ProfileSettings from "@src/components/ProfileSettings.svelte";
+---
+
+<Layout title="Profiles">
+  <div class="max-w-4xl mx-auto px-4 pb-4">
+    <div class="mb-6">
+      <a href="/" class="btn btn-ghost btn-sm gap-1">← Back</a>
+    </div>
+
+    <div class="mb-6">
+      <h1 class="text-xl font-bold tracking-tight">Profiles</h1>
+      <p class="text-base-content/50 text-sm mt-1">
+        Manage search profiles: allowed/blocked tools and per-tool config overrides.
+      </p>
+    </div>
+
+    <ProfileSettings client:only="svelte" />
+  </div>
+</Layout>

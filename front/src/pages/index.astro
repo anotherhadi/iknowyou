@@ -1,0 +1,19 @@
+---
+import Layout from "@src/layouts/Layout.astro";
+import HomePage from "@src/components/HomePage.svelte";
+---
+<Layout title="iknowyou">
+  <div class="max-w-3xl mx-auto px-4 py-6 flex flex-col gap-10">
+    <header class="text-center">
+      <img src="/logo.svg" class="m-auto w-36" alt="iknowyou" />
+      <h1 class="font-unbounded logo-gradient text-6xl tracking-[-0.11em] leading-normal mb-2 mt-0">i know you</h1>
+      <p class="text-base-content/50 text-sm max-w-xl mx-auto">
+        Centralizing your OSINT tools in one place.<br/>
+        <strong>Iknowyou</strong> is a self-hosted OSINT (Open-Source Intelligence) platform that centralises reconnaissance tools
+        into a single reactive web interface. Instead of juggling terminals, browser tabs, and disconnected CLI tools, you type a target once and get results in real time.
+      </p>
+    </header>
+
+    <HomePage client:only="svelte" />
+  </div>
+</Layout>

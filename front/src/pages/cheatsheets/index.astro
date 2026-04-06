@@ -1,0 +1,33 @@
+---
+import Layout from "@src/layouts/Layout.astro";
+import { getCollection } from "astro:content";
+import CheatsheetList from "@src/components/CheatsheetList.svelte";
+
+const sheets = (await getCollection("cheatsheets"))
+  .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99))
+  .map((s) => ({
+    id: s.id,
+    title: s.data.title,
+    description: s.data.description,
+    tags: s.data.tags,
+  }));
+---
+
+<Layout title="Cheatsheets">
+  <div class="max-w-3xl mx-auto px-4 pb-4">
+
+    <div class="mb-6">
+      <a href="/" class="btn btn-ghost btn-sm gap-1">← Back</a>
+    </div>
+
+    <div class="mb-8">
+      <h1 class="text-2xl font-bold tracking-tight">OSINT Cheatsheets</h1>
+      <p class="text-base-content/50 text-sm mt-1">
+        Quick reference cards for common OSINT techniques.
+      </p>
+    </div>
+
+    <CheatsheetList {sheets} client:only="svelte" />
+
+  </div>
+</Layout>

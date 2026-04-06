@@ -1,0 +1,92 @@
+---
+import "@src/styles/global.css";
+import "@src/styles/gfm.css";
+import "@src/styles/markdown.css";
+import Navbar from "@src/components/Nav.svelte";
+import DemoBanner from "@src/components/DemoBanner.svelte";
+import { Coffee } from "@lucide/svelte";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "iknowyou",
+  description = "Self-hosted OSINT aggregation. Run multiple recon tools against a target in parallel and get results in one place.",
+} = Astro.props;
+
+const pageTitle = title === "iknowyou" ? title : `${title} — iky`;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="iknowyou" />
+  </head>
+  <body class="bg-base-100 min-h-screen">
+    <DemoBanner client:only="svelte" />
+    <Navbar client:load>
+      <a
+        href="https://ko-fi.com/anotherhadi"
+        slot="action"
+        target="_blank"
+        class="btn btn-primary btn-sm"
+        ><Coffee class="size-3" /> Support me</a
+      >
+    </Navbar>
+    <div class="m-auto max-w-5xl md:py-10 md:px-10 py-5 px-5 animate-fade-in">
+      <slot />
+    </div>
+  </body>
+  <script>
+    const COPY_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`;
+    const CHECK_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+    document.querySelectorAll<HTMLElement>("pre[data-lang]").forEach((pre) => {
+      const lang = pre.dataset.lang ?? "text";
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "code-block";
+
+      const header = document.createElement("div");
+      header.className = "code-header";
+
+      const langSpan = document.createElement("span");
+      langSpan.className = "code-lang";
+      langSpan.textContent = lang;
+
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "copy-btn";
+      copyBtn.innerHTML = `${COPY_ICON} copy`;
+      copyBtn.addEventListener("click", () => {
+        const code = pre.querySelector("code");
+        if (!code) return;
+        navigator.clipboard.writeText(code.innerText).then(() => {
+          copyBtn.classList.add("copied");
+          copyBtn.innerHTML = `${CHECK_ICON} copied!`;
+          setTimeout(() => {
+            copyBtn.classList.remove("copied");
+            copyBtn.innerHTML = `${COPY_ICON} copy`;
+          }, 2000);
+        });
+      });
+
+      header.appendChild(langSpan);
+      header.appendChild(copyBtn);
+      wrapper.appendChild(header);
+      pre.parentNode!.insertBefore(wrapper, pre);
+      wrapper.appendChild(pre);
+    });
+  </script>
+</html>
