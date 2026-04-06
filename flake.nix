@@ -50,7 +50,7 @@
       '';
     };
   in {
-    nixosModules.default = import ./nix/module.nix;
+    nixosModules.default = import ./nix/module.nix { inherit self; };
 
     packages.${system} = {
       backend = backendPkg;

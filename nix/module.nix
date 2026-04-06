@@ -1,6 +1,8 @@
+{ self }:
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.services.iknowyou;
@@ -22,6 +24,7 @@ in {
 
     package = lib.mkOption {
       type = lib.types.package;
+      default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
       description = "The IKY package (must expose bin/server and share/iky/frontend/).";
     };
 
