@@ -21,6 +21,7 @@ func (m *Manager) InjectDemoSearches() {
 		InputType: tools.InputTypeEmail,
 		Profile:   "default",
 		StartedAt: now.Add(-2 * time.Hour),
+		pinned:    true,
 		PlannedTools: []ToolStatus{
 			{Name: "user-scanner", ResultCount: ptr(10)},
 			{Name: "github-recon", ResultCount: ptr(3)},
@@ -77,6 +78,7 @@ func (m *Manager) InjectDemoSearches() {
 		InputType: tools.InputTypeUsername,
 		Profile:   "default",
 		StartedAt: now.Add(-30 * time.Minute),
+		pinned:    true,
 		PlannedTools: []ToolStatus{
 			{Name: "user-scanner", ResultCount: ptr(10)},
 			{Name: "github-recon", ResultCount: ptr(0)},

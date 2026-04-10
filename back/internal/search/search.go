@@ -32,6 +32,7 @@ type Search struct {
 	PlannedTools []ToolStatus
 
 	cancelFn context.CancelFunc
+	pinned   bool // if true, never purged by the cleanup loop
 
 	mu         sync.RWMutex
 	events     []tools.Event

@@ -131,6 +131,9 @@ func (m *Manager) purgeExpired() {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	for id, s := range m.searches {
+		if s.pinned {
+			continue // demo/pinned searches are never purged
+		}
 		ft := s.FinishedAt()
 		if ft.IsZero() {
 			continue // still running
