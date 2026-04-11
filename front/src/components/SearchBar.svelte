@@ -164,19 +164,19 @@
           onselect={(v) => { profile = v; }}
         />
       </div>
-      <button
-        class="btn btn-primary btn-sm flex-1 gap-1"
-        onclick={submit}
-        disabled={demo || loading || !target.trim()}
-      >
-        {#if loading}
-          <span class="loading loading-spinner loading-xs"></span>
-        {:else}
-          <Search size={14} />
-        {/if}
-        Search
-      </button>
     </div>
+    <button
+      class="btn btn-primary btn-sm w-full gap-1"
+      onclick={submit}
+      disabled={demo || loading || !target.trim()}
+    >
+      {#if loading}
+        <span class="loading loading-spinner loading-xs"></span>
+      {:else}
+        <Search size={14} />
+      {/if}
+      Search
+    </button>
   </div>
 
   <!-- Desktop layout -->
