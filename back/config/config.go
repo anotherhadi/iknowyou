@@ -9,9 +9,14 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
+type ProxyEntry struct {
+	URL string `yaml:"url" json:"url"`
+}
+
 type Config struct {
-	Tools    map[string]yaml.Node `yaml:"tools"    json:"tools"`
-	Profiles map[string]Profile   `yaml:"profiles" json:"profiles"`
+	Proxies  []ProxyEntry         `yaml:"proxies,omitempty"  json:"proxies,omitempty"`
+	Tools    map[string]yaml.Node `yaml:"tools"              json:"tools"`
+	Profiles map[string]Profile   `yaml:"profiles"           json:"profiles"`
 }
 
 type Profile struct {

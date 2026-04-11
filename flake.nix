@@ -33,6 +33,7 @@
     osintTools = with pkgs; [
       whois
       dnsutils
+      proxychains-ng
       maigret
       nur-osint.packages.${system}.user-scanner
       nur-osint.packages.${system}.gravatar-recon
