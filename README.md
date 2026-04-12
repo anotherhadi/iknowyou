@@ -111,6 +111,7 @@ Create `/etc/iky/config.yaml` (or any path, then point `IKY_CONFIG` to it):
 tools:
   github-recon:
     token: ghp_yourtoken
+    deepscan: true
   whoisfreaks:
     api_key: yourkey
   ipinfo:
@@ -128,7 +129,11 @@ profiles:
       - whois
       - dig
       - crt.sh
+      - github-recon
     disabled: []
+    tools:
+      github-recon:
+        deepscan: false # Overwrite
 ```
 
 Only include the tools you want to configure; everything else falls back to defaults.
