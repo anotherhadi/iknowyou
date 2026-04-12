@@ -18,7 +18,7 @@ const (
 	name        = "ghunt"
 	description = "Google account OSINT via GHunt. Extracts profile info, linked services, and activity from a Google email address."
 	link        = "https://github.com/mxrch/GHunt"
-	icon        = "google"
+	icon        = "si:google"
 )
 
 type Config struct {
@@ -103,8 +103,8 @@ func (r *Runner) Run(ctx context.Context, target string, _ tools.InputType, out 
 	}
 
 	if start == -1 {
-		// Banner printed but auth line never appeared — bad/expired credentials.
-		out <- tools.Event{Tool: name, Type: tools.EventTypeError, Payload: "GHunt authentication failed — credentials may be missing or expired (run 'ghunt login' and update your creds in Settings)"}
+		// Banner printed but auth line never appeared: bad/expired credentials.
+		out <- tools.Event{Tool: name, Type: tools.EventTypeError, Payload: "GHunt authentication failed: credentials may be missing or expired (run 'ghunt login' and update your creds in Settings)"}
 		out <- tools.Event{Tool: name, Type: tools.EventTypeCount, Payload: 0}
 		out <- tools.Event{Tool: name, Type: tools.EventTypeDone}
 		return nil

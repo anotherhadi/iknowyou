@@ -29,7 +29,7 @@ func NewRouter(
 	searchHandler := handler.NewSearchHandler(manager, demo)
 	toolsHandler := handler.NewToolsHandler(factories)
 	configHandler := handler.NewConfigHandler(configPath, factories, demo)
-	enumerateHandler := handler.NewEnumerateHandler(configPath, demo)
+	enumerateHandler := handler.NewEnumerateHandler(demo)
 
 	searchLimiter := ikymiddleware.New(rate.Every(10*time.Second), 3)
 

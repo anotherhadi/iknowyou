@@ -158,8 +158,8 @@
     if (s === "found") return "Found";
     if (s === "not_found") return "Not found";
     if (s === "maybe") return "Maybe";
-    if (s === "checking") return "Checking…";
-    return "—";
+    if (s === "checking") return "Checking...";
+    return "-";
   }
 </script>
 
@@ -296,7 +296,7 @@
   {#if !userScannerAvailable}
     <div class="alert alert-warning text-sm gap-2">
       <TriangleAlert size={15} class="shrink-0" />
-      <span><span class="font-mono">user-scanner</span> is not installed — email and username checking will be unavailable.</span>
+      <span><span class="font-mono">user-scanner</span> is not installed, email and username checking will be unavailable.</span>
     </div>
   {/if}
 
@@ -414,7 +414,7 @@
                       <HelpCircle size={13} /> Maybe
                     </span>
                   {:else}
-                    <span class="text-xs text-base-content/30">—</span>
+                    <span class="text-xs text-base-content/30">-</span>
                   {/if}
                 </td>
                 <td class="text-right">

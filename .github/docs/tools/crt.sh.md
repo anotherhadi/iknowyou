@@ -1,6 +1,6 @@
 # `crt.sh`
 
-SSL/TLS certificate transparency log search via crt.sh — enumerates subdomains and certificates issued for a domain.
+SSL/TLS certificate transparency log search via crt.sh: enumerates subdomains and certificates issued for a domain.
 
 **Source / documentation:** [https://crt.sh](https://crt.sh)
 

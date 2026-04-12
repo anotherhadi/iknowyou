@@ -60,17 +60,19 @@
       {#each filtered as sheet}
         <a
           href={`/cheatsheets/${sheet.id}`}
-          class="card bg-base-200 hover:bg-base-300 transition-colors p-4 flex flex-row items-center gap-4"
+          class="card bg-base-200 hover:bg-base-300 transition-colors p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4"
         >
-          <div class="size-2 rounded-full bg-primary shrink-0"></div>
-          <div class="flex-1 min-w-0">
-            <div class="font-semibold text-sm">{sheet.title}</div>
-            {#if sheet.description}
-              <div class="text-base-content/50 text-xs mt-0.5">{sheet.description}</div>
-            {/if}
+          <div class="flex items-center gap-4 flex-1 min-w-0">
+            <div class="size-2 rounded-full bg-primary shrink-0"></div>
+            <div class="min-w-0">
+              <div class="font-semibold text-sm">{sheet.title}</div>
+              {#if sheet.description}
+                <div class="text-base-content/50 text-xs mt-0.5">{sheet.description}</div>
+              {/if}
+            </div>
           </div>
           {#if sheet.tags && sheet.tags.length > 0}
-            <div class="flex gap-1 shrink-0">
+            <div class="flex flex-wrap gap-1 sm:justify-end">
               {#each sheet.tags as tag}
                 <span class="badge badge-xs badge-ghost">{tag}</span>
               {/each}
