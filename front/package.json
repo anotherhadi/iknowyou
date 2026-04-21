@@ -15,7 +15,7 @@
     "@lucide/svelte": "^1.7.0",
     "@tailwindcss/vite": "^4.2.1",
     "ansi_up": "^6.0.6",
-    "astro": "6.1.2",
+    "astro": "6.1.6",
     "dompurify": "^3.3.3",
     "js-yaml": "^4.1.1",
     "remark-github-blockquote-alert": "^2.1.0",
