@@ -1,0 +1,8 @@
+.git
+.gitignore
+node_modules
+front/node_modules
+front/dist
+back/tmp
+*.log
+.DS_Store
